@@ -25,12 +25,12 @@ To support multiple threads, the mandelmovie and mandel program now accept a -t 
 
 ### Processes and Threads Table
 
-| | | | | Num Procs | | | |
+| | | | | Num Threads | | | |
 |-| - | - | - | - | - | -- | -- |
 | |   | 1 | 2 | 5 | 8 | 12 | 20 |
 | | 1 | 166.63s | 94.97s | 47.08s | 30.62s | 22.76s | 20.49s |
 | | 2 | 80.92s | 49.95s | 23.79s | 19.76s | 18.88s | 19.36s |
-|Num threads | 5 | 35.30s | 21.57s | 19.12s | 17.84s | 17.39s | 16.02s |
+|Num Procs | 5 | 35.30s | 21.57s | 19.12s | 17.84s | 17.39s | 16.02s |
 | | 8 | 24.14s | 16.95s | 18.02s | 17.48s | 17.84s | 17.79s |
 | | 12 | 19.03s | 19.22s | 18.75s | 17.12s | 17.28s | 17.32s |
 | | 20 | 17.93s | 18.37s | 18.37s | 18.18s | 18.66s | 18.63s |
@@ -40,5 +40,8 @@ To support multiple threads, the mandelmovie and mandel program now accept a -t 
 
 ### Which technique seemed to impact runtime more – multithreading or multiprocessing. Why do you think that is?
 
+In this case, I believe that multiprocessing has a bigger impact. Having multiple images being created at once gave a huge decrease in runtime for this CPU-heavy task. The threading also helped a lot, but the table shows that multiprocessing had a larger impact. The difference between 1 and 2 processes is greater than the difference between 1 and 2 threads. I think this is because processing an image can only be done so fast, so being able to process multiple images in parallel with multiprocessing is the most beneficial here.
 
 ### Was there a “sweet spot” where optimal (minimal) runtime was achieved?
+
+The fastest execution in the table was with 5 processes and 20 threads. This shows me that threads can speed up your runtime greatly, as long as there aren't too many processes running them.
