@@ -1,5 +1,8 @@
 # CPE2600_Fractal_Lab
-Labs 11 and 12 for systems programming
+Labs 11 and 12 for systems programming  
+Charlie Malohn  
+Last Updated: 11/30/2026  
+Section 121  
 
 ## Lab 11: Multi-processing
 
